@@ -18,11 +18,10 @@ export function startObsRelay() {
     const commonIn = [
       "-hide_banner",
       "-loglevel", "warning",
-      "-fflags", "nobuffer+flush_packets",
+      "-fflags", "nobuffer",
       "-flags", "low_delay",
-      "-avioflags", "direct",
-      "-probesize", "32768",
-      "-analyzeduration", "100000"
+      "-probesize", "131072",
+      "-analyzeduration", "200000"
     ];
 
     if (obsIngest.protocol === "srt") {
