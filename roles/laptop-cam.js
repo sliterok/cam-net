@@ -51,6 +51,7 @@ export function startLaptopCam() {
   const broadcast = createBroadcastServer({
     port: c.port,
     syncMode: "mpegts",
+    maxSocketBuffer: 256 * 1024,
     tag: "laptop-cam"
   });
 
@@ -69,6 +70,7 @@ export function startLaptopCam() {
     proc = spawn("ffmpeg", [
       "-hide_banner",
       "-loglevel", "warning",
+      "-fflags", "nobuffer",
       "-f", "dshow",
       "-rtbufsize", "100M",
       "-audio_buffer_size", "20",
@@ -79,13 +81,16 @@ export function startLaptopCam() {
       "-pix_fmt", "yuv420p",
       "-b:v", c.videoBitrate,
       "-maxrate", c.videoBitrate,
-      "-bufsize", "2M",
+      "-bufsize", "600k",
       "-g", String(c.fps),
       "-c:a", "aac",
       "-b:a", "128k",
       "-ar", "48000",
       "-ac", "2",
       "-f", "mpegts",
+      "-muxdelay", "0",
+      "-muxpreload", "0",
+      "-max_delay", "0",
       "-mpegts_flags", "+resend_headers",
       "-pat_period", "0.2",
       "-flush_packets", "1",
