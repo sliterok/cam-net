@@ -51,7 +51,7 @@ export function startLaptopCam() {
   const broadcast = createBroadcastServer({
     port: c.port,
     syncMode: "mpegts",
-    maxSocketBuffer: 256 * 1024,
+    maxSocketBuffer: 512 * 1024,
     tag: "laptop-cam"
   });
 
@@ -81,8 +81,8 @@ export function startLaptopCam() {
       "-pix_fmt", "yuv420p",
       "-b:v", c.videoBitrate,
       "-maxrate", c.videoBitrate,
-      "-bufsize", "600k",
-      "-g", String(c.fps),
+      "-bufsize", "2M",
+      "-g", String(Math.max(15, Math.round(c.fps / 2))),
       "-c:a", "aac",
       "-b:a", "128k",
       "-ar", "48000",

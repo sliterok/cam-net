@@ -1,6 +1,7 @@
 import { startDesktopHub } from "./roles/desktop-hub.js";
 import { startObsRelay } from "./roles/obs-relay.js";
 import { startPiCam } from "./roles/pi-cam.js";
+import { startUsbCam } from "./roles/usb-cam.js";
 import { startLaptopCam } from "./roles/laptop-cam.js";
 import { startObsViewer } from "./roles/viewer.js";
 
@@ -11,6 +12,7 @@ const roles = {
   desktop: () => startDesktopHub(),
   "obs-relay": () => startObsRelay(),
   "pi-cam": () => startPiCam(),
+  "usb-cam": () => startUsbCam(),
   "laptop-cam": () => startLaptopCam(),
   "watch-obs": () => startObsViewer({ fullscreen })
 };
